@@ -7,7 +7,7 @@ import LastVisitTracker from "@/components/tracking/LastVisitTracker";
 export const metadata: Metadata = {
   title: "EnglishStudyHub | Estude Inglês do Básico ao Avançado com Organização",
   description:
-    "EnglishStudyHub é uma plataforma educacional independente para estudar inglês do nível básico ao avançado. Conteúdo organizado por módulos, linguagem clara e prática constante para evoluir com confiança.",
+    "Plataforma educacional independente e gratuita para estudar inglês do básico ao avançado: módulos, glossários por tema e o app Countries Game para praticar jogando.",
   keywords: [
     "estudar inglês",
     "aprender inglês online",
@@ -18,7 +18,12 @@ export const metadata: Metadata = {
     "vocabulário em inglês",
     "gramática inglesa",
     "prática de inglês",
-    "aprender inglês sozinho"
+    "aprender inglês sozinho",
+    "countries game",
+    "países em inglês",
+    "nomes dos países em inglês",
+    "jogo para aprender inglês",
+    "app para aprender inglês"
   ],
   authors: [
     { name: "EnglishStudyHub" },
@@ -33,7 +38,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "EnglishStudyHub | Inglês Organizado do Básico ao Avançado",
     description:
-      "Aprenda inglês de forma progressiva e organizada. Módulos básicos, intermediários e avançados focados em uso real da língua.",
+      "Aprenda inglês de forma progressiva e organizada, com módulos do básico ao avançado, glossários por tema e o app Countries Game para praticar jogando.",
     url: "https://englishstudyhub.com.br",
     siteName: "EnglishStudyHub",
     type: "website",
@@ -74,8 +79,7 @@ export default function RootLayout({
           content="ca-pub-9360124149047745"
         />
       </head>
-      <body
-      >
+      <body>
         <MainLayout>
           {children}
         </MainLayout>
