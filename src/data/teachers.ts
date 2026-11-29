@@ -22,20 +22,20 @@ import type { Teacher } from "@/type/teacherType";
  * },
  */
 export const teachers: Teacher[] = [
-    {
-        slug: "grimellys",
-        // TODO: complete com o nome como ela quer ser apresentada (nome e sobrenome, se desejar).
-        name: "Grimellys",
-        headline: "English Path · Aulas de inglês 100% online",
-        // TODO: peça para ela aprovar este texto, que foi escrito a partir da bio do Instagram.
-        bio: "Aulas e materiais 100% online, com o Método Cambridge. Agende a sua aula experimental gratuita e conheça o jeito de estudar da English Path.",
-        photo: "/professoras/grimellys.jpeg",
-        specialties: ["Método Cambridge", "Materiais online"],
-        modality: "Aulas 100% online",
-        links: [
-            // Os links de bio costumam ser o caminho de agendamento: confirme se é isso mesmo.
-            { label: "Aula experimental gratuita", href: "https://linktr.ee/englishpathof" },
-            { label: "Instagram @englishpathofc", href: "https://www.instagram.com/englishpathofc" },
-        ],
-    },
+    // {
+    //     slug: "grimellys",
+    //     // TODO: complete com o nome como ela quer ser apresentada (nome e sobrenome, se desejar).
+    //     name: "Grimellys",
+    //     headline: "English Path · Aulas de inglês 100% online",
+    //     // TODO: peça para ela aprovar este texto, que foi escrito a partir da bio do Instagram.
+    //     bio: "Aulas e materiais 100% online, com o Método Cambridge. Agende a sua aula experimental gratuita e conheça o jeito de estudar da English Path.",
+    //     photo: "/professoras/grimellys.jpeg",
+    //     specialties: ["Método Cambridge", "Materiais online"],
+    //     modality: "Aulas 100% online",
+    //     links: [
+    //         // Os links de bio costumam ser o caminho de agendamento: confirme se é isso mesmo.
+    //         { label: "Aula experimental gratuita", href: "https://linktr.ee/englishpathof" },
+    //         { label: "Instagram @englishpathofc", href: "https://www.instagram.com/englishpathofc" },
+    //     ],
+    // },
 ];
