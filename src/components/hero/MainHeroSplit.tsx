@@ -38,7 +38,7 @@ const STATS = [
     { value: "100%", label: "gratuito" },
 ] as const;
 
-const TRUST = ["Sem cadastro", "Sem anúncios invasivos", "Feito para brasileiros"] as const;
+const TRUST = ["Sem cadastro", "Sem mensalidade", "Feito para brasileiros"] as const;
 
 export default function MainHeroSplit() {
     const reduce = useReducedMotion();
@@ -81,14 +81,6 @@ export default function MainHeroSplit() {
 
                 <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
                     <AnchorButton href="#ver-modulos">Ver módulos</AnchorButton>
-
-                    <Link
-                        href="/countries-game"
-                        className="inline-flex items-center justify-center gap-2 rounded-lg border border-blue-200 px-5 py-3 font-semibold text-blue-800 transition hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"
-                    >
-                        <Gamepad2 className="w-5 h-5" aria-hidden="true" />
-                        Jogar Countries Game
-                    </Link>
                 </div>
 
                 <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 justify-center md:justify-start text-sm text-gray-600">

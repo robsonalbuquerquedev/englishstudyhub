@@ -1,5 +1,14 @@
 import Link from "next/link";
-import { ArrowRight, Download, Shuffle, Lightbulb, Trophy, LineChart } from "lucide-react";
+import {
+    ArrowRight,
+    Download,
+    Shuffle,
+    Flag,
+    Puzzle,
+    Lightbulb,
+    Map as MapIcon,
+    Trophy,
+} from "lucide-react";
 
 /**
  * TODO: troque pelos links reais do app (Google Play / App Store) quando estiverem publicados.
@@ -11,29 +20,44 @@ const FEATURES = [
     {
         icon: Shuffle,
         title: "Anagramas",
-        description: "Decifre as letras embaralhadas e descubra o país em inglês.",
+        description: "Decifre as letras embaralhadas e escreva o país em inglês.",
+    },
+    {
+        icon: Flag,
+        title: "Bandeiras",
+        description: "Veja a bandeira e escreva o nome do país em inglês.",
+    },
+    {
+        icon: Puzzle,
+        title: "Criptograma",
+        description: "Cada símbolo esconde uma letra. Use as dicas e descubra os países.",
     },
     {
         icon: Lightbulb,
-        title: "Dicas progressivas",
-        description: "Travou? As dicas aparecem aos poucos, sem entregar a resposta.",
+        title: "Dicas por nível",
+        description: "Travou? As dicas aparecem aos poucos e mudam conforme a dificuldade.",
+    },
+    {
+        icon: MapIcon,
+        title: "Treino por continente",
+        description: "Escolha um, vários ou todos os continentes e consulte a lista de países.",
     },
     {
         icon: Trophy,
-        title: "Ranking e histórico",
-        description: "Compare seus resultados e veja o que você já acertou.",
-    },
-    {
-        icon: LineChart,
-        title: "Gráficos de evolução",
-        description: "Acompanhe seu progresso ao longo do tempo.",
+        title: "Ranking, histórico e gráficos",
+        description: "Compare seus resultados e acompanhe sua evolução ao longo do tempo.",
     },
 ] as const;
 
 /** Ilustração decorativa: BRAZIL embaralhado em ZLIBRA. */
 const SCRAMBLED = ["Z", "L", "I", "B", "R", "A"] as const;
 
-export default function CountriesGameSection() {
+type Props = {
+    /** Esconde o botão "Como funciona" (usado na própria página /countries-game). */
+    hideDetailsLink?: boolean;
+};
+
+export default function CountriesGameSection({ hideDetailsLink = false }: Props) {
     return (
         <section
             aria-labelledby="countries-game-title"
@@ -55,9 +79,10 @@ export default function CountriesGameSection() {
 
                     <p className="mt-3 text-gray-700">
                         O Countries Game é o aplicativo que complementa os estudos aqui no
-                        site. Enquanto os módulos ensinam o conteúdo, o jogo ajuda a fixar o
-                        vocabulário e a ortografia dos nomes dos países de forma leve e
-                        interativa. Ideal para estudar em pequenos intervalos do dia.
+                        site. São três jogos com 194 países, em anagramas, bandeiras e
+                        criptogramas, para fixar o vocabulário e a ortografia dos nomes em
+                        inglês de forma leve e interativa. Ideal para estudar em pequenos
+                        intervalos do dia.
                     </p>
 
                     <ul className="mt-6 grid gap-4 text-left sm:grid-cols-2">
@@ -75,8 +100,8 @@ export default function CountriesGameSection() {
                     </ul>
 
                     <p className="mt-6 text-sm text-gray-600">
-                        Gratuito, sem anúncios e sem cadastro. Funciona sem internet, e seus
-                        dados ficam apenas no seu aparelho.
+                        O app é gratuito, sem anúncios e sem cadastro. Funciona sem internet,
+                        tem tema claro e escuro, e seus dados ficam apenas no seu aparelho.
                     </p>
 
                     <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
@@ -88,16 +113,18 @@ export default function CountriesGameSection() {
                             Baixar o app
                         </Link>
 
-                        <Link
-                            href="/countries-game"
-                            className="group inline-flex items-center justify-center gap-2 rounded-lg border border-blue-200 px-5 py-3 font-semibold text-blue-800 transition hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"
-                        >
-                            Como funciona
-                            <ArrowRight
-                                className="h-4 w-4 transition group-hover:translate-x-1"
-                                aria-hidden="true"
-                            />
-                        </Link>
+                        {!hideDetailsLink && (
+                            <Link
+                                href="/countries-game"
+                                className="group inline-flex items-center justify-center gap-2 rounded-lg border border-blue-200 px-5 py-3 font-semibold text-blue-800 transition hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"
+                            >
+                                Como funciona
+                                <ArrowRight
+                                    className="h-4 w-4 transition group-hover:translate-x-1"
+                                    aria-hidden="true"
+                                />
+                            </Link>
+                        )}
                     </div>
 
                     <p className="mt-4 text-sm text-gray-600">
