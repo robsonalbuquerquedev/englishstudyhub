@@ -4,8 +4,11 @@ import { Layers, Clock, Smartphone, Gamepad2 } from "lucide-react";
 /**
  * Faixa de benefícios logo abaixo do hero.
  * Server Component: sem estado, sem framer-motion, 100% indexável.
- * Os hrefs são placeholders: ajuste para as rotas reais (ou use lib/routes.ts).
+ * Os hrefs internos são placeholders: ajuste para as rotas reais (ou use lib/routes.ts).
  */
+const PLAY_STORE_HREF =
+    "https://play.google.com/store/apps/details?id=br.com.englishstudyhub.countriesgame&utm_source=englishstudyhub&utm_medium=site&utm_campaign=benefits";
+
 const BENEFITS = [
     {
         icon: Layers,
@@ -31,11 +34,14 @@ const BENEFITS = [
     {
         icon: Smartphone,
         title: "Também no app",
-        description: "Leve o estudo no celular, gratuito e sem cadastro.",
-        href: "/countries-game",
-        cta: "Ver o app",
+        description: "O Countries Game na Google Play: grátis, sem anúncios e sem cadastro.",
+        href: PLAY_STORE_HREF,
+        cta: "Baixar na Google Play",
     },
 ] as const;
+
+const linkClass =
+    "mt-auto text-sm font-semibold text-blue-700 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600";
 
 export default function BenefitsBar() {
     return (
@@ -49,25 +55,38 @@ export default function BenefitsBar() {
                 </h2>
 
                 <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                    {BENEFITS.map(({ icon: Icon, title, description, href, cta }) => (
-                        <li key={title} className="flex flex-col gap-3">
-                            <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white text-blue-700 shadow-sm">
-                                <Icon className="w-6 h-6" aria-hidden="true" />
-                            </span>
+                    {BENEFITS.map(({ icon: Icon, title, description, href, cta }) => {
+                        // Links para fora do site abrem em nova aba
+                        const external = href.startsWith("http");
 
-                            <div>
-                                <h3 className="font-semibold text-blue-900">{title}</h3>
-                                <p className="mt-1 text-sm text-gray-700">{description}</p>
-                            </div>
+                        return (
+                            <li key={title} className="flex flex-col gap-3">
+                                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white text-blue-700 shadow-sm">
+                                    <Icon className="w-6 h-6" aria-hidden="true" />
+                                </span>
 
-                            <Link
-                                href={href}
-                                className="mt-auto text-sm font-semibold text-blue-700 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"
-                            >
-                                {cta} →
-                            </Link>
-                        </li>
-                    ))}
+                                <div>
+                                    <h3 className="font-semibold text-blue-900">{title}</h3>
+                                    <p className="mt-1 text-sm text-gray-700">{description}</p>
+                                </div>
+
+                                {external ? (
+                                    <a
+                                        href={href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className={linkClass}
+                                    >
+                                        {cta} →
+                                    </a>
+                                ) : (
+                                    <Link href={href} className={linkClass}>
+                                        {cta} →
+                                    </Link>
+                                )}
+                            </li>
+                        );
+                    })}
                 </ul>
             </div>
         </section>
