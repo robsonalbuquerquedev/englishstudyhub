@@ -11,10 +11,10 @@ import {
 } from "lucide-react";
 
 /**
- * TODO: troque pelos links reais do app (Google Play / App Store) quando estiverem publicados.
- * Enquanto não houver link de loja, o CTA de download leva para a página do jogo.
+ * Link do app na Google Play. O utm identifica no analytics os downloads vindos do site.
  */
-const APP_DOWNLOAD_HREF = "/countries-game#app";
+const APP_DOWNLOAD_HREF =
+    "https://play.google.com/store/apps/details?id=br.com.englishstudyhub.countriesgame&utm_source=englishstudyhub&utm_medium=site&utm_campaign=home";
 
 const FEATURES = [
     {
@@ -107,6 +107,8 @@ export default function CountriesGameSection({ hideDetailsLink = false }: Props)
                     <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
                         <Link
                             href={APP_DOWNLOAD_HREF}
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white transition hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                         >
                             <Download className="h-5 w-5" aria-hidden="true" />

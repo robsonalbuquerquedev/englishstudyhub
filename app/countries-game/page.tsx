@@ -113,9 +113,17 @@ export default function CountriesGamePage() {
                     Onde baixar
                 </h2>
                 <p className="mt-2 text-gray-700">
-                    O Countries Game está em fase de testes na Google Play e será liberado para
-                    todos em breve. {/* TODO: troque por botão com o link da loja quando publicado. */}
+                    O Countries Game já está disponível na Google Play. Baixe grátis e comece a
+                    treinar os países em inglês agora mesmo.
                 </p>
+                <a
+                    href="https://play.google.com/store/apps/details?id=br.com.englishstudyhub.countriesgame&utm_source=englishstudyhub&utm_medium=site&utm_campaign=countries-game"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex items-center justify-center rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white transition hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                >
+                    Baixar na Google Play
+                </a>
             </section>
 
             {/* Perguntas frequentes */}
