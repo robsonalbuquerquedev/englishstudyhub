@@ -11,8 +11,8 @@ export const metadata: Metadata = {
     alternates: { canonical: "/professoras" },
 };
 
-/** TODO: troque pelo canal real para professoras interessadas (página de contato, e-mail ou formulário). */
-const PARTNER_CONTACT_HREF = "/contato";
+/** Formulário de contato já com o assunto "parceria" selecionado. */
+const PARTNER_CONTACT_HREF = "/contato?assunto=parceria";
 
 const STEPS = [
     {

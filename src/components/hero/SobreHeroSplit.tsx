@@ -1,20 +1,15 @@
-"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
-import Image from "next/image"
-import { motion } from "framer-motion"
-
+/** Server Component: o h1 e o texto aparecem no HTML inicial, sem esperar o JavaScript. */
 export default function SobreHeroSplit() {
     return (
-        <section className="max-w-6xl mx-auto px-6 py-20">
+        <section className="max-w-6xl mx-auto px-6 pt-10 pb-20">
             <div className="flex flex-col-reverse lg:flex-row items-center gap-12">
 
                 {/* Text */}
-                <motion.div
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.6 }}
-                    className="flex-1"
-                >
+                <div className="flex-1">
                     <h1 className="text-4xl font-bold text-blue-800 mb-6">
                         Sobre o EnglishStudyHub
                     </h1>
@@ -39,25 +34,40 @@ export default function SobreHeroSplit() {
                         Este espaço cresce junto comigo. Se eu aprendo, o projeto evolui.
                         Se o projeto evolui, todos aprendem juntos. 🚀
                     </p>
-                </motion.div>
+
+                    <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                        <Link
+                            href="/metodo"
+                            className="group inline-flex items-center justify-center gap-2 rounded-lg bg-blue-700 px-6 py-3 font-semibold text-white transition hover:bg-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+                        >
+                            Conhecer o método
+                            <ArrowRight
+                                className="h-4 w-4 transition group-hover:translate-x-1"
+                                aria-hidden="true"
+                            />
+                        </Link>
+                        <Link
+                            href="/modulos"
+                            className="inline-flex items-center justify-center rounded-lg border border-blue-200 px-6 py-3 font-semibold text-blue-800 transition hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"
+                        >
+                            Ver os módulos
+                        </Link>
+                    </div>
+                </div>
 
                 {/* Creator Image */}
-                <motion.div
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.6 }}
-                    className="flex-1 flex justify-center"
-                >
+                <div className="flex-1 flex justify-center">
                     <Image
                         src="/robson.png"
                         alt="Robson Albuquerque - Criador do EnglishStudyHub"
                         width={320}
                         height={320}
+                        priority
                         className="rounded-2xl shadow-lg object-cover"
                     />
-                </motion.div>
+                </div>
 
             </div>
         </section>
-    )
+    );
 }
