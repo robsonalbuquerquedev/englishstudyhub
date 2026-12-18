@@ -35,7 +35,7 @@ export default function FinalCta() {
                     )}
 
                     <a
-                        href="#ver-modulos"
+                        href="/modulos"
                         className="inline-flex items-center justify-center rounded-lg border border-blue-300 px-6 py-3 font-semibold text-white transition hover:bg-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                     >
                         Ver todos os módulos

@@ -1,9 +1,9 @@
+import Link from "next/link";
 import { modulesData } from "@/data/modulesData";
+import { levelsData } from "@/data/levelsData";
 import { moduleIcons } from "@/components/icons/modulesIcons";
 import ModuleLink from "@/components/modules/ModuleLink";
 import { BookOpen, Clock, ArrowRight } from "lucide-react";
-
-type ModuleLevel = "basico" | "intermediario" | "avancado";
 
 /**
  * Campos opcionais para enriquecer os cards.
@@ -15,46 +15,21 @@ type ModuleItem = (typeof modulesData)[number] & {
     duration?: string; // ex.: "2 h"
 };
 
-const LEVELS: {
-    id: ModuleLevel;
-    label: string;
-    headline: string;
-    intro: string;
-    badge: string;
-}[] = [
-    {
-        id: "basico",
-        label: "Básico",
-        headline: "Comece do zero",
-        intro:
-            "A base de tudo: vocabulário essencial, estruturas simples e frases do dia a dia para você se comunicar desde cedo.",
-        badge: "bg-green-100 text-green-700",
-    },
-    {
-        id: "intermediario",
-        label: "Intermediário",
-        headline: "Ganhe fluência",
-        intro:
-            "Amplie o vocabulário, domine os tempos verbais e entenda textos e conversas com mais segurança.",
-        badge: "bg-yellow-100 text-yellow-700",
-    },
-    {
-        id: "avancado",
-        label: "Avançado",
-        headline: "Refine o seu inglês",
-        intro:
-            "Expressões, nuances e estruturas mais complexas para falar e escrever com naturalidade.",
-        badge: "bg-red-100 text-red-700",
-    },
-];
+/**
+ * A home mostra só uma prévia de cada nível. O catálogo completo mora em /modulos,
+ * que é a página principal de módulos. Assim a home e /modulos não repetem o mesmo conteúdo.
+ */
+const PREVIEW_PER_LEVEL = 3;
 
 export default function CardModule() {
     const modules = modulesData as ModuleItem[];
 
-    const groups = LEVELS.map((level) => ({
-        ...level,
-        items: modules.filter((m) => m.level === level.id),
-    })).filter((group) => group.items.length > 0);
+    const groups = levelsData
+        .map((level) => {
+            const all = modules.filter((m) => m.level === level.id);
+            return { ...level, total: all.length, items: all.slice(0, PREVIEW_PER_LEVEL) };
+        })
+        .filter((group) => group.total > 0);
 
     return (
         <>
@@ -75,13 +50,13 @@ export default function CardModule() {
                             href={`#nivel-${group.id}`}
                             className={`rounded-full px-4 py-1.5 text-sm font-semibold transition hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 ${group.badge}`}
                         >
-                            {group.label} · {group.items.length}
+                            {group.label} · {group.total}
                         </a>
                     ))}
                 </nav>
             </header>
 
-            {/* Um bloco por nível: todos os módulos ficam no HTML, sem paginação */}
+            {/* Prévia por nível */}
             <div className="space-y-14">
                 {groups.map((group, groupIndex) => (
                     <section
@@ -170,8 +145,48 @@ export default function CardModule() {
                                 );
                             })}
                         </ul>
+
+                        {group.total > group.items.length && (
+                            <p className="mt-5">
+                                <Link
+                                    href={`/modulos#nivel-${group.id}`}
+                                    className="group inline-flex items-center gap-1 text-sm font-semibold text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"
+                                >
+                                    Ver os {group.total} módulos do nível {group.label}
+                                    <ArrowRight
+                                        className="h-4 w-4 transition group-hover:translate-x-1"
+                                        aria-hidden="true"
+                                    />
+                                </Link>
+                            </p>
+                        )}
                     </section>
                 ))}
+            </div>
+
+            {/* CTA para o catálogo completo */}
+            <div className="mt-14 text-center">
+                <Link
+                    href="/modulos"
+                    className="group inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                >
+                    Ver todos os {modules.length} módulos
+                    <ArrowRight
+                        className="h-4 w-4 transition group-hover:translate-x-1"
+                        aria-hidden="true"
+                    />
+                </Link>
+
+                <p className="mt-3 text-sm text-gray-600">
+                    Prefere entender os níveis primeiro?{" "}
+                    <Link
+                        href="/niveis"
+                        className="font-semibold text-blue-700 underline-offset-4 hover:underline"
+                    >
+                        Conheça os níveis de aprendizado
+                    </Link>
+                    .
+                </p>
             </div>
         </>
     );

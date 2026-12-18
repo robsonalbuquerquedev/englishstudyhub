@@ -4,7 +4,8 @@ import { Layers, Clock, Smartphone, Gamepad2 } from "lucide-react";
 /**
  * Faixa de benefícios logo abaixo do hero.
  * Server Component: sem estado, sem framer-motion, 100% indexável.
- * Os hrefs internos são placeholders: ajuste para as rotas reais (ou use lib/routes.ts).
+ * Cada benefício leva a um destino diferente, para não repetir os links de módulos
+ * (o hero e a seção de módulos logo abaixo já cuidam disso).
  */
 const PLAY_STORE_HREF =
     "https://play.google.com/store/apps/details?id=br.com.englishstudyhub.countriesgame&utm_source=englishstudyhub&utm_medium=site&utm_campaign=benefits";
@@ -14,15 +15,15 @@ const BENEFITS = [
         icon: Layers,
         title: "Organizado por nível",
         description: "Do iniciante ao avançado, com uma ordem clara de estudo.",
-        href: "#ver-modulos",
-        cta: "Ver módulos",
+        href: "/niveis",
+        cta: "Conhecer os níveis",
     },
     {
         icon: Clock,
         title: "No seu ritmo",
         description: "Lições curtas e objetivas, para estudar em qualquer horário.",
-        href: "/modulos",
-        cta: "Começar agora",
+        href: "/metodo",
+        cta: "Entender o método",
     },
     {
         icon: Gamepad2,
@@ -78,6 +79,7 @@ export default function BenefitsBar() {
                                         className={linkClass}
                                     >
                                         {cta} →
+                                        <span className="sr-only"> (abre em nova aba)</span>
                                     </a>
                                 ) : (
                                     <Link href={href} className={linkClass}>

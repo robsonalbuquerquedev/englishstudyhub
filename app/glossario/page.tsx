@@ -55,7 +55,7 @@ export default function GlossarioPage() {
                 </p>
                 <div className="mt-5 flex flex-col items-center justify-center gap-3 sm:flex-row">
                     <Link
-                        href="/#ver-modulos"
+                        href="/modulos"
                         className="rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white transition hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                     >
                         Ver os módulos

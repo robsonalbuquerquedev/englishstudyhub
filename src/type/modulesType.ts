@@ -22,4 +22,10 @@ export interface ModuleItem {
     link: string;
     level: ModuleLevel;
     icon: ModuleIcon;
+    /** Resumo curto do que o módulo ensina, exibido nos cards. */
+    description?: string;
+    /** Quantidade de lições do módulo. Só preencha se o número for real. */
+    lessonsCount?: number;
+    /** Tempo estimado de estudo, ex.: "2 h". Opcional. */
+    duration?: string;
 }

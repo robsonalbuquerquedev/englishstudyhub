@@ -11,7 +11,7 @@ const METHOD_STEPS = [
         title: "1. Escolha o seu nível",
         description:
             "Comece pelo módulo certo para o seu momento, sem pular etapas e sem repetir o que você já sabe.",
-        href: "#ver-modulos",
+        href: "/modulos",
         cta: "Ver módulos",
     },
     {

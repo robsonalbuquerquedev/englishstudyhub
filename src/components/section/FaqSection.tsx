@@ -36,13 +36,13 @@ export default function FaqSection() {
         {
             question: "Como os módulos estão organizados?",
             answer: `Os módulos são divididos em três níveis: Básico (${count("basico")} módulos), Intermediário (${count("intermediario")}) e Avançado (${count("avancado")}). Você pode seguir a ordem ou escolher uma trilha por objetivo, como viagem, trabalho ou conversação.`,
-            link: { href: "#ver-modulos", label: "Ver todos os módulos" },
+            link: { href: "/modulos", label: "Ver todos os módulos" },
         },
         {
             question: "Não sei meu nível. O que faço?",
             answer:
                 "Abra o primeiro módulo do nível Básico. Se o conteúdo parecer fácil demais, passe para o Intermediário, e depois para o Avançado. Você pode estudar no seu ritmo e voltar a qualquer módulo quando quiser.",
-            link: { href: "#ver-modulos", label: "Escolher meu nível" },
+            link: { href: "/niveis", label: "Escolher meu nível" },
         },
         {
             question: "Meu progresso fica salvo?",

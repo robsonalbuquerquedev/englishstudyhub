@@ -167,7 +167,7 @@ export default function FeaturedContent() {
             <p className="mt-8 text-center text-sm text-gray-600">
                 Prefere seguir uma ordem?{" "}
                 <a
-                    href="#ver-modulos"
+                    href="/modulos"
                     className="font-semibold text-blue-700 underline-offset-4 hover:underline"
                 >
                     Veja todos os módulos por nível

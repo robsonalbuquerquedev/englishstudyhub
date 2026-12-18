@@ -115,7 +115,7 @@ export default function ProfessorasPage() {
                             com o Countries Game.
                         </p>
                         <Link
-                            href="/#ver-modulos"
+                            href="/modulos"
                             className="group mt-4 inline-flex items-center gap-1 text-sm font-semibold text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"
                         >
                             Ver os módulos
