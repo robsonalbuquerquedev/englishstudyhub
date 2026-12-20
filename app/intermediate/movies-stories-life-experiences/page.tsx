@@ -1,7 +1,10 @@
-import MoviesStoriesLifeExperiences from "@/components/topics/MoviesStoriesLifeExperiences";
+import ModulePage, { buildModuleMetadata } from "@/components/modules/ModulePage";
+import { getModuleContent } from "@/data/moduleTopics";
 
-export default function MoviesStoriesLifeExperiencesPage() {
-    return (
-        <MoviesStoriesLifeExperiences />
-    )
+const content = getModuleContent("/intermediate/movies-stories-life-experiences");
+
+export const metadata = buildModuleMetadata(content);
+
+export default function MoviesStoriesLifeExperiences() {
+    return <ModulePage content={content} />;
 }

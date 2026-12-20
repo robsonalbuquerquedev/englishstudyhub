@@ -1,7 +1,10 @@
-import CausativeTagQuestionsIndirectSpeech from "@/components/topics/CausativeTagQuestionsIndirectSpeech";
+import ModulePage, { buildModuleMetadata } from "@/components/modules/ModulePage";
+import { getModuleContent } from "@/data/moduleTopics";
 
-export default function CausativeTagQuestionsIndirectSpeechPage() {
-    return (
-        <CausativeTagQuestionsIndirectSpeech />
-    )
+const content = getModuleContent("/advanced/causative-tag-questions-indirect-speech");
+
+export const metadata = buildModuleMetadata(content);
+
+export default function CausativeTagQuestionsIndirectSpeech() {
+    return <ModulePage content={content} />;
 }

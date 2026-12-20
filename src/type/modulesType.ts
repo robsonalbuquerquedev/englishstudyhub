@@ -24,7 +24,7 @@ export interface ModuleItem {
     icon: ModuleIcon;
     /** Resumo curto do que o módulo ensina, exibido nos cards. */
     description?: string;
-    /** Quantidade de lições do módulo. Só preencha se o número for real. */
+    /** Quantidade de tópicos do módulo. Preenchida automaticamente a partir de moduleTopics.ts. */
     lessonsCount?: number;
     /** Tempo estimado de estudo, ex.: "2 h". Opcional. */
     duration?: string;

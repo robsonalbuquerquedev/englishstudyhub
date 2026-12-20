@@ -120,7 +120,7 @@ export default function CardModule() {
                                                             <span className="inline-flex items-center gap-1">
                                                                 <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                                                                 {module.lessonsCount}{" "}
-                                                                {module.lessonsCount === 1 ? "lição" : "lições"}
+                                                                {module.lessonsCount === 1 ? "tópico" : "tópicos"}
                                                             </span>
                                                         ) : null}
                                                         {module.duration ? (

@@ -1,7 +1,10 @@
-import WeatherSportsPersonalSkills from "@/components/topics/WeatherSportsPersonalSkills";
+import ModulePage, { buildModuleMetadata } from "@/components/modules/ModulePage";
+import { getModuleContent } from "@/data/moduleTopics";
 
-export default function WeatherSportsPersonalSkillsPage() {
-    return (
-        <WeatherSportsPersonalSkills />
-    )
+const content = getModuleContent("/advanced/weather-sports-personal-skills");
+
+export const metadata = buildModuleMetadata(content);
+
+export default function WeatherSportsPersonalSkills() {
+    return <ModulePage content={content} />;
 }

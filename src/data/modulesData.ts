@@ -1,4 +1,5 @@
 import { ModuleItem } from "@/type/modulesType";
+import { moduleContents } from "./moduleTopics";
 
 /**
  * Atenção: `description` (e, quando houver, `lessonsCount` e `duration`) precisam existir no tipo
@@ -7,7 +8,7 @@ import { ModuleItem } from "@/type/modulesType";
  * As descrições abaixo foram escritas só a partir dos títulos dos módulos.
  * Revise e enriqueça com o que cada módulo realmente ensina.
  */
-export const modulesData: ModuleItem[] = [
+const baseModules: ModuleItem[] = [
     {
         title: "Personal Information & Introductions",
         link: "/basic/personal-information-introductions",
@@ -121,3 +122,15 @@ export const modulesData: ModuleItem[] = [
         description: "Inglês para viajar, trabalhar e usar no dia a dia.",
     },
 ];
+
+/**
+ * Quando o módulo já tem conteúdo detalhado em moduleTopics.ts, o card usa o subtítulo
+ * escrito para a página do módulo e a contagem real de tópicos.
+ * Os demais continuam com a descrição escrita acima.
+ */
+export const modulesData: ModuleItem[] = baseModules.map((item) => {
+    const content = moduleContents.find((c) => c.link === item.link);
+    return content
+        ? { ...item, description: content.subtitle, lessonsCount: content.topics.length }
+        : item;
+});

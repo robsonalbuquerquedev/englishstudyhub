@@ -1,10 +1,8 @@
-"use client";
-
+import type { ReactNode } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ReactNode } from "react";
+import { ArrowRight } from "lucide-react";
 
-interface TopicItem {
+export interface ModuleIntroTopic {
     id: number;
     title: string;
     description: string;
@@ -17,69 +15,78 @@ interface ModuleIntroProps {
     title: string;
     subtitle: string;
     description: string;
-    topics: TopicItem[];
-    credits: ReactNode;
+    topics: ModuleIntroTopic[];
+    credits?: ReactNode;
 }
 
+/**
+ * Apresentação de um módulo: título, subtítulo, descrição e os cards dos tópicos.
+ * Props iguais às que as páginas de módulo já usavam.
+ */
 export default function ModuleIntro({
     icon,
     title,
     subtitle,
     description,
     topics,
-    credits
+    credits,
 }: ModuleIntroProps) {
     return (
-        <div className="max-w-5xl mx-auto px-6 py-12 bg-gradient-to-br from-white via-blue-50 to-blue-100 rounded-3xl shadow-lg border border-blue-100 mt-10">
-
-            {/* Header */}
-            <motion.div
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                className="text-center mb-10"
-            >
-                <div className="flex justify-center mb-3">{icon}</div>
+        <section className="max-w-6xl mx-auto px-6 py-12">
+            {/* Cabeçalho do módulo */}
+            <header className="text-center">
+                <span className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-blue-50">
+                    {icon}
+                </span>
 
                 <h1 className="text-3xl md:text-4xl font-bold text-blue-800">{title}</h1>
-                <h2 className="text-lg md:text-xl text-blue-600 mt-2">{subtitle}</h2>
 
-                <p className="text-gray-700 mt-5 max-w-2xl mx-auto">
+                <p className="mt-3 text-lg font-medium text-blue-700">{subtitle}</p>
+
+                <p className="mx-auto mt-5 max-w-3xl text-gray-700 leading-relaxed">
                     {description}
                 </p>
-            </motion.div>
+            </header>
 
-            {/* Topics */}
-            <div className="grid gap-8 md:grid-cols-3">
-                {topics.map((t, index) => (
-                    <motion.div
-                        key={t.id}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: index * 0.2, duration: 0.5 }}
-                    >
-                        <Link
-                            href={t.link}
-                            className="block bg-white/80 backdrop-blur-sm rounded-2xl border border-blue-100 shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-300 p-6 text-center"
-                        >
-                            <div className="flex justify-center mb-4">{t.icon}</div>
-                            <h3 className="text-xl font-semibold text-blue-700 mb-2">{t.title}</h3>
-                            <p className="text-gray-600 text-sm">{t.description}</p>
-                        </Link>
-                    </motion.div>
-                ))}
+            {/* Tópicos */}
+            <div className="mt-14">
+                <h2 className="mb-6 text-center text-2xl font-semibold text-blue-900">
+                    Tópicos deste módulo
+                </h2>
+
+                <ul className="grid gap-6 md:grid-cols-3">
+                    {topics.map((topic, index) => (
+                        <li key={topic.id}>
+                            <Link
+                                href={topic.link}
+                                className="group flex h-full flex-col gap-3 rounded-xl border border-blue-100 bg-white p-6 shadow-md transition hover:-translate-y-1 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"
+                            >
+                                <div className="flex items-center justify-between">
+                                    {topic.icon}
+                                    <span className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                                        Tópico {String(index + 1).padStart(2, "0")}
+                                    </span>
+                                </div>
+
+                                <h3 className="text-lg font-semibold text-blue-900">{topic.title}</h3>
+
+                                <p className="text-sm text-gray-600">{topic.description}</p>
+
+                                <span className="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-semibold text-blue-700">
+                                    Estudar tópico
+                                    <ArrowRight
+                                        className="h-4 w-4 transition group-hover:translate-x-1"
+                                        aria-hidden="true"
+                                    />
+                                </span>
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
             </div>
 
-            {/* Credits */}
-            <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.8, duration: 0.8 }}
-                className="mt-12 text-sm text-gray-600 text-center border-t border-blue-200 pt-6"
-            >
-                {credits}
-            </motion.div>
-
-        </div>
+            {/* Créditos */}
+            {credits && <div className="mt-12">{credits}</div>}
+        </section>
     );
 }

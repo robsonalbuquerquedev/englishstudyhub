@@ -1,7 +1,10 @@
-import ConditionalsMediaLanguage from "@/components/topics/ConditionalsMediaLanguage";
+import ModulePage, { buildModuleMetadata } from "@/components/modules/ModulePage";
+import { getModuleContent } from "@/data/moduleTopics";
 
-export default function ConditionalsMediaLanguagePage() {
-    return (
-        <ConditionalsMediaLanguage />
-    )
+const content = getModuleContent("/intermediate/conditionals-media-language");
+
+export const metadata = buildModuleMetadata(content);
+
+export default function ConditionalsMediaLanguage() {
+    return <ModulePage content={content} />;
 }

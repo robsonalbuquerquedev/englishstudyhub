@@ -1,7 +1,10 @@
-import FutureTensesModalsPastReview from "@/components/topics/FutureTensesModalsPastReview";
+import ModulePage, { buildModuleMetadata } from "@/components/modules/ModulePage";
+import { getModuleContent } from "@/data/moduleTopics";
 
-export default function FutureTensesModalsPastReviewPage() {
-    return (
-        <FutureTensesModalsPastReview />
-    )
+const content = getModuleContent("/advanced/future-tenses-modals-past-review");
+
+export const metadata = buildModuleMetadata(content);
+
+export default function FutureTensesModalsPastReview() {
+    return <ModulePage content={content} />;
 }

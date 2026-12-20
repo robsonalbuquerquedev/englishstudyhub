@@ -1,7 +1,10 @@
-import DailyRoutineFoodClothing from "@/components/topics/DailyRoutineFoodClothing";
+import ModulePage, { buildModuleMetadata } from "@/components/modules/ModulePage";
+import { getModuleContent } from "@/data/moduleTopics";
 
-export default function DailyRoutineFoodClothingPage() {
-    return (
-        <DailyRoutineFoodClothing />
-    )
+const content = getModuleContent("/basic/daily-routine-food-clothing");
+
+export const metadata = buildModuleMetadata(content);
+
+export default function DailyRoutineFoodClothing() {
+    return <ModulePage content={content} />;
 }
