@@ -46,6 +46,7 @@ import {
 import ModuleIntro from "@/components/modules/ModuleIntro";
 import ETecCredits from "@/components/shared/ETecCredits";
 import type { ContentIconName, ModuleContent } from "@/data/moduleTopics";
+import { findTopicHub } from "@/data/topicHubs";
 
 const ICONS: Record<ContentIconName, LucideIcon> = {
     BookOpen,
@@ -101,7 +102,18 @@ export default function ModuleIntroView({ content }: { content: ModuleContent })
             id: topic.id,
             title: topic.title,
             description: topic.description,
-            icon: <Icon className={`w-8 h-8 ${topic.color}`} />,
+            // Tópicos ainda em desenvolvimento ganham o selo "Em breve"
+            icon:
+                findTopicHub(topic.link)?.status === "soon" ? (
+                    <span className="inline-flex items-center gap-2">
+                        <Icon className={`w-8 h-8 ${topic.color}`} />
+                        <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-700">
+                            Em breve
+                        </span>
+                    </span>
+                ) : (
+                    <Icon className={`w-8 h-8 ${topic.color}`} />
+                ),
             link: topic.link,
         };
     });

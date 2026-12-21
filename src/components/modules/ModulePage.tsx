@@ -6,16 +6,24 @@ import ModuleIntroView from "@/components/modules/ModuleIntroView";
 import { modulesData } from "@/data/modulesData";
 import { levelsData } from "@/data/levelsData";
 import type { ModuleContent } from "@/data/moduleTopics";
+import { findTopicHub } from "@/data/topicHubs";
 
 /** Título, descrição e canonical da página do módulo, a partir dos dados. */
 export function buildModuleMetadata(content: ModuleContent): Metadata {
     const levelId = modulesData.find((m) => m.link === content.link)?.level;
     const level = levelsData.find((l) => l.id === levelId);
 
+    // Módulo cujos tópicos estão todos "em breve" ainda não tem conteúdo próprio: não indexar.
+    // Assim que um tópico for para "ready", o módulo passa a ser indexado automaticamente.
+    const allSoon =
+        content.topics.length > 0 &&
+        content.topics.every((topic) => findTopicHub(topic.link)?.status === "soon");
+
     return {
         title: `${content.title}${level ? ` · Nível ${level.label}` : ""} | English Study Hub`,
         description: content.description,
         alternates: { canonical: content.link },
+        robots: allSoon ? { index: false, follow: true } : undefined,
     };
 }
 
