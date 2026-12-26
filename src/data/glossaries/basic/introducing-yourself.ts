@@ -4,8 +4,8 @@ export const introducingYourself: GlossaryEntry = {
     id: "introducing-yourself",
     title: "Introducing Yourself",
     moduleLink: "/basic/personal-information-introductions",
-    // TODO: troque pela rota real da página onde este glossário aparece (a do Quick Review).
-    lessonHref: "/basic/personal-information-introductions/introducing-yourself",
+    lessonHref:
+        "/basic/personal-information-introductions/introducing-yourself/review-and-glossary",
     terms: [
         ["Welcome", "bem-vindo"],
         ["Introduction", "apresentação"],
@@ -28,5 +28,14 @@ export const introducingYourself: GlossaryEntry = {
         ["Where are you from?", "de onde você é?"],
         ["Brazil", "Brasil"],
         ["Brazilian", "brasileiro(a)"],
+        ["Hey", "oi (muito informal)"],
+        ["How are you?", "como você está?"],
+        ["I’m fine", "eu estou bem"],
+        ["Good night", "boa noite (usado ao se despedir)"],
+        ["Thanks", "obrigado(a) (informal)"],
+        ["You’re welcome", "de nada"],
+        ["Sorry", "desculpe"],
+        ["I live in", "eu moro em"],
+        ["years old", "anos de idade"],
     ],
 };
