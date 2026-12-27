@@ -1,5 +1,6 @@
 import type { GlossaryEntry } from "@/type/glossaryType";
 import { introducingYourself } from "./basic/introducing-yourself";
+import { startingConversations } from "./basic/starting-conversations";
 
 /**
  * Registro único de glossários.
@@ -8,6 +9,7 @@ import { introducingYourself } from "./basic/introducing-yourself";
  */
 export const glossaries: GlossaryEntry[] = [
     introducingYourself,
+    startingConversations,
     // TODO: adicionar os glossários das demais aulas
 ];
 

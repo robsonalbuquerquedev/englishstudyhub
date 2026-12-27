@@ -94,11 +94,11 @@ export const topicHubs: TopicHub[] = [
     {
         link: "/basic/personal-information-introductions/starting-conversations",
         title: "Starting Conversations and Making Friends",
-        status: "soon",
+        status: "ready",
         lessons: [
             { title: "Breaking the Ice", icon: "Smile", slug: "breaking-the-ice" },
             { title: "Greetings and First Impressions", icon: "Handshake", slug: "greetings-and-first-impressions" },
-            { title: "Introducing Yourself", icon: "User", slug: "introducing-yourself" },
+            { title: "Introducing Yourself: Job and Hobbies", icon: "User", slug: "introducing-yourself" },
             { title: "Asking Simple Questions", icon: "Languages", slug: "asking-simple-questions" },
             { title: "Talking About Where You Are From", icon: "Globe", slug: "talking-about-origins" },
             { title: "Keeping the Conversation Going", icon: "Users", slug: "keeping-the-conversation-going" },
@@ -367,7 +367,7 @@ export const topicHubs: TopicHub[] = [
 
     // — Countries, Culture and Grammar (as pastas dos tópicos usam "countries-culture-grammar") —
     {
-        link: "/intermediate/countries-culture-advanced-grammar/money-safety-and-problems",
+        link: "/intermediate/countries-culture-grammar/money-safety-and-problems",
         title: "Money, Safety and Everyday Problems",
         status: "soon",
         lessons: [
@@ -382,7 +382,7 @@ export const topicHubs: TopicHub[] = [
         ],
     },
     {
-        link: "/intermediate/countries-culture-advanced-grammar/culture-and-holidays",
+        link: "/intermediate/countries-culture-grammar/culture-and-holidays",
         title: "Culture, Holidays and Contrasts",
         status: "soon",
         lessons: [
@@ -397,7 +397,7 @@ export const topicHubs: TopicHub[] = [
         ],
     },
     {
-        link: "/intermediate/countries-culture-advanced-grammar/travel-and-places",
+        link: "/intermediate/countries-culture-grammar/travel-and-places",
         title: "Travel, Places and Future Plans",
         status: "soon",
         lessons: [
@@ -651,7 +651,7 @@ export const topicHubs: TopicHub[] = [
 
     // — Weather, Sports and Personal Skills (as pastas dos tópicos estão em /intermediate) —
     {
-        link: "/advanced/weather-sports-personal-skills/whats-the-weather-like-there",
+        link: "/intermediate/weather-sports-personal-skills/whats-the-weather-like-there",
         title: "What's the Weather Like There?",
         status: "soon",
         lessons: [
@@ -666,7 +666,7 @@ export const topicHubs: TopicHub[] = [
         ],
     },
     {
-        link: "/advanced/weather-sports-personal-skills/you-can-do-it",
+        link: "/intermediate/weather-sports-personal-skills/you-can-do-it",
         title: "You Can Do It!",
         status: "soon",
         lessons: [
@@ -681,7 +681,7 @@ export const topicHubs: TopicHub[] = [
         ],
     },
     {
-        link: "/advanced/weather-sports-personal-skills/may-i-borrow-a-lamp",
+        link: "/intermediate/weather-sports-personal-skills/may-i-borrow-a-lamp",
         title: "May I Borrow a Lamp?",
         status: "soon",
         lessons: [
