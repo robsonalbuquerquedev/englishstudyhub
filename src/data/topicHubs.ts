@@ -130,7 +130,7 @@ export const topicHubs: TopicHub[] = [
     {
         link: "/basic/family-transportation-daily-life/getting-around-the-city",
         title: "Getting Around the City",
-        status: "soon",
+        status: "ready",
         lessons: [
             { title: "Transportation Vocabulary", icon: "Route", slug: "transportation-vocabulary" },
             { title: "Buses, Trains and the Subway", icon: "Navigation", slug: "buses-trains-subway" },
