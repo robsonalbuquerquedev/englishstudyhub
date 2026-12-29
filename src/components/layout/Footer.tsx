@@ -102,12 +102,12 @@ export default function Footer() {
 
                         <li>
                             <a
-                                href="https://windly.com.br/"
+                                href="https://lexara.com.br//"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="hover:text-blue-700 transition"
                             >
-                                Windly
+                                Lexara
                             </a>
                         </li>
 

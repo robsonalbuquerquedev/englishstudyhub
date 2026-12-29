@@ -109,7 +109,7 @@ export const topicHubs: TopicHub[] = [
     {
         link: "/basic/personal-information-introductions/asking-for-directions",
         title: "Asking for and Giving Directions",
-        status: "soon",
+        status: "ready",
         lessons: [
             { title: "Asking for Directions Politely", icon: "HelpCircle", slug: "asking-for-directions-politely" },
             { title: "Common Direction Questions", icon: "Navigation", slug: "common-direction-questions" },
