@@ -145,7 +145,7 @@ export const topicHubs: TopicHub[] = [
     {
         link: "/basic/family-transportation-daily-life/talking-about-your-family",
         title: "Talking About Your Family",
-        status: "soon",
+        status: "ready",
         lessons: [
             { title: "Family Members Vocabulary", icon: "Users", slug: "family-members" },
             { title: "Introducing Your Relatives", icon: "Handshake", slug: "introducing-relatives" },

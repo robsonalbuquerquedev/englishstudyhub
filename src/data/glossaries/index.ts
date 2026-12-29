@@ -3,6 +3,7 @@ import { introducingYourself } from "./basic/introducing-yourself";
 import { startingConversations } from "./basic/starting-conversations";
 import { askingForDirections } from "./basic/asking-for-directions";
 import { gettingAroundTheCity } from "./basic/getting-around-the-city";
+import { talkingAboutYourFamily } from "./basic/talking-about-your-family";
 
 /**
  * Registro único de glossários.
@@ -14,6 +15,7 @@ export const glossaries: GlossaryEntry[] = [
     startingConversations,
     askingForDirections,
     gettingAroundTheCity,
+    talkingAboutYourFamily,
     // TODO: adicionar os glossários das demais aulas
 ];
 
