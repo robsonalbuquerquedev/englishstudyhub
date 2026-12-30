@@ -177,7 +177,7 @@ export const topicHubs: TopicHub[] = [
     {
         link: "/basic/daily-routine-food-clothing/daily-routine-outside-home",
         title: "Daily Routine Outside Home",
-        status: "soon",
+        status: "ready",
         lessons: [
             { title: "Places in Your Daily Routine", icon: "MapPin", slug: "daily-places" },
             { title: "Talking About Work and Study", icon: "Briefcase", slug: "work-and-study" },
