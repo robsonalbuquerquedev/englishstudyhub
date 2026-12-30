@@ -160,7 +160,7 @@ export const topicHubs: TopicHub[] = [
     {
         link: "/basic/family-transportation-daily-life/daily-life-at-home",
         title: "Daily Life at Home",
-        status: "soon",
+        status: "ready",
         lessons: [
             { title: "Rooms and Things at Home", icon: "Home", slug: "rooms-and-things" },
             { title: "Daily Habits with the Present Simple", icon: "Languages", slug: "daily-habits" },
