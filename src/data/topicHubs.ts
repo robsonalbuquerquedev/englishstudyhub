@@ -207,7 +207,7 @@ export const topicHubs: TopicHub[] = [
     {
         link: "/basic/daily-routine-food-clothing/clothes-and-shopping",
         title: "Clothes and Shopping",
-        status: "soon",
+        status: "ready",
         lessons: [
             { title: "Clothing Vocabulary", icon: "ShoppingBag", slug: "clothing-vocabulary" },
             { title: "Colors, Sizes and Styles", icon: "Sparkles", slug: "colors-sizes-styles" },

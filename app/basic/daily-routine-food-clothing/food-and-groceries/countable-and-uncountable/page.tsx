@@ -107,7 +107,7 @@ export default function CountableAndUncountablePage() {
                     headers={["", "Contáveis", "Incontáveis"]}
                     rows={[
                         ["Exemplos", "apple, egg, banana, tomato", "rice, milk, bread, water"],
-                        ["a / an", "sim: an apple", "não: ~~a rice~~ (diga “rice”)"],
+                        ["a / an", "sim: an apple", "não: “a rice” está errado (diga “rice”)"],
                         ["Plural (-s)", "sim: apples", "não: rices"],
                         ["Números", "sim: two apples", "não diretamente: two glasses of water"],
                         ["Verbo", "singular ou plural: An apple is…, Apples are…", "sempre singular: Rice is…"],
