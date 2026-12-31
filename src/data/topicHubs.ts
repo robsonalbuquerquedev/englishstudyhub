@@ -192,7 +192,7 @@ export const topicHubs: TopicHub[] = [
     {
         link: "/basic/daily-routine-food-clothing/food-and-groceries",
         title: "Food and Groceries",
-        status: "soon",
+        status: "ready",
         lessons: [
             { title: "Food and Drink Vocabulary", icon: "Utensils", slug: "food-and-drink" },
             { title: "Meals of the Day", icon: "Clock", slug: "meals-of-the-day" },
