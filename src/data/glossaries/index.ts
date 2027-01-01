@@ -8,6 +8,7 @@ import { dailyLifeAtHome } from "./basic/daily-life-at-home";
 import { dailyRoutineOutsideHome } from "./basic/daily-routine-outside-home";
 import { foodAndGroceries } from "./basic/food-and-groceries";
 import { clothesAndShopping } from "./basic/clothes-and-shopping";
+import { eatingOutAndOrderingFood } from "./basic/eating-out-and-ordering-food";
 
 /**
  * Registro único de glossários.
@@ -24,6 +25,7 @@ export const glossaries: GlossaryEntry[] = [
     dailyRoutineOutsideHome,
     foodAndGroceries,
     clothesAndShopping,
+    eatingOutAndOrderingFood,
     // TODO: adicionar os glossários das demais aulas
 ];
 

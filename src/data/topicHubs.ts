@@ -224,7 +224,7 @@ export const topicHubs: TopicHub[] = [
     {
         link: "/basic/restaurants-health-leisure/eating-out-and-ordering-food",
         title: "Eating Out and Ordering Food",
-        status: "soon",
+        status: "ready",
         lessons: [
             { title: "Restaurant Vocabulary", icon: "Utensils", slug: "restaurant-vocabulary" },
             { title: "Reading a Menu", icon: "BookOpen", slug: "reading-a-menu" },
