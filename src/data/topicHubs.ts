@@ -239,7 +239,7 @@ export const topicHubs: TopicHub[] = [
     {
         link: "/basic/restaurants-health-leisure/talking-about-health-and-feelings",
         title: "Talking About Health and Feelings",
-        status: "soon",
+        status: "ready",
         lessons: [
             { title: "Parts of the Body", icon: "User", slug: "parts-of-the-body" },
             { title: "Common Symptoms and Illnesses", icon: "HeartPulse", slug: "symptoms-and-illnesses" },
